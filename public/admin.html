@@ -1,0 +1,25 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدیریت MS</title><link rel="stylesheet" href="style.css">
+<div class="card"><input id="pw" type="password" placeholder="رمز مدیریت"><button onclick="login()">ورود</button></div>
+<div id="main" hidden><div class="card"><h3>بازیکنان</h3><div id="users"></div><div id="detail"></div></div>
+<div class="card"><h3>محصول جدید</h3><input id="name" placeholder="نام"><input id="cost" type="number" placeholder="قیمت خرید"><input id="market" type="number" placeholder="قیمت بازار">
+<select id="shape"><option value="box">جعبه</option><option value="can">قوطی</option><option value="bottle">بطری</option></select><input id="color" type="color" value="#e4572e"><br>
+عکس: <input id="file" type="file" accept="image/*"><br>یا روی کادر طرح بکشید:<br><canvas id="cv" width="128" height="128" style="width:200px;background:#fff"></canvas><input id="pen" type="color"><button onclick="wipe()">پاک کردن</button><button onclick="save()">افزودن</button><div id="list"></div></div></div>
+<script>
+const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),x=$('cv').getContext('2d');let used=false;
+async function api(u,body,method){const r=await fetch('/api/admin/'+u,{method:method||(body?'POST':'GET'),headers:{'Content-Type':'application/json','x-admin':sessionStorage.getItem('adm')},body:body&&JSON.stringify(body)}),d=await r.json();if(!r.ok){alert(d.error);throw d}return d}
+async function login(){sessionStorage.setItem('adm',$('pw').value);await load();$('main').hidden=false}
+async function load(){$('users').innerHTML=(await api('users')).map(u=>`<div>${esc(u.email)} | 💰${(+u.money).toFixed(0)} ${u.banned?'⛔':''}<button onclick="show(${u.id})">حساب</button></div>`).join('');
+$('list').innerHTML=(await api('products')).map(p=>`<div>${esc(p.name)} <button onclick="del(${p.id})">حذف</button></div>`).join('')}
+async function show(id){const d=await api('users/'+id),s=d.state;$('detail').innerHTML=`<hr><b>${esc(d.email)}</b><br>پول: ${s.money} | فروش: ${s.sold} | سطح: ${s.level}<br>قفسه‌ها: ${s.shelves.map(q=>q?esc((d.products.find(p=>p.id==q.pid)||{}).name)+'×'+q.qty:'خالی').join('، ')}<br>
+<a href="/?view=${id}"><button>ورود به مغازه</button></a><button onclick="edit(${id},{ban:${!d.banned}})">${d.banned?'رفع بن':'بن'}</button><button onclick="money(${id},1)">دادن پول</button><button onclick="money(${id},-1)">کم کردن پول</button>`}
+async function edit(id,b){await api('users/'+id,b);await load();show(id)}
+function money(id,k){const n=Math.abs(parseInt(prompt('مبلغ؟')));if(n)edit(id,{money:n*k})}
+function wipe(){x.clearRect(0,0,128,128);x.fillStyle=$('color').value;x.fillRect(0,0,128,128);used=false}
+let down=false;$('cv').onpointerdown=()=>down=true;onpointerup=()=>down=false;
+$('cv').onpointermove=e=>{if(!down)return;const r=$('cv').getBoundingClientRect();x.fillStyle=$('pen').value;x.beginPath();x.arc((e.clientX-r.left)*128/r.width,(e.clientY-r.top)*128/r.height,4,0,7);x.fill();used=true};
+$('file').onchange=e=>{const i=new Image();i.onload=()=>{x.drawImage(i,0,0,128,128);used=true;const k=i.height/i.width;$('shape').value=k>1.8?'bottle':k>1.15?'can':'box'};i.src=URL.createObjectURL(e.target.files[0])};
+$('name').oninput=e=>{const n=e.target.value;if(/شیر|آب|نوشابه|روغن/.test(n))$('shape').value='bottle';else if(/کنسرو|رب|تن/.test(n))$('shape').value='can'};
+$('color').onchange=wipe;wipe();
+async function save(){await api('products',{name:$('name').value,cost:$('cost').value,market:$('market').value,shape:$('shape').value,color:$('color').value,img:used?$('cv').toDataURL('image/jpeg',.8):''});wipe();load()}
+async function del(id){if(confirm('حذف شود؟')){await api('products/'+id,null,'DELETE');load()}}
+</script>
