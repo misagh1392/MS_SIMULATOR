@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+*{box-sizing:border-box;font-family:Vazirmatn,Tahoma,sans-serif}body{margin:0;min-height:100vh;background:linear-gradient(160deg,#0f2a44,#1c6e68);color:#fff;overflow-x:hidden}
+button,input,select{font-size:14px;padding:9px 14px;margin:3px;border-radius:8px;border:1px solid #8ad;background:#fff;color:#123}
+button{background:linear-gradient(#ffd25a,#f7a928);border:0;cursor:pointer;font-weight:700;box-shadow:0 3px 0 #a9690d}button:active{transform:translateY(2px);box-shadow:none}
+.card{background:#ffffff1c;backdrop-filter:blur(12px);border:1px solid #fff3;padding:18px;margin:14px auto;max-width:520px;border-radius:16px;text-align:center}
+#login h1{font-size:34px;letter-spacing:1px;margin:6px}
+canvas{display:block;touch-action:none}[hidden]{display:none!important}
+#hud{position:fixed;top:8px;right:8px;left:8px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}#hud span{background:#0b1d2ecc;padding:6px 12px;border-radius:20px}
+#pos{position:fixed;left:8px;top:96px;z-index:2;background:#061a10e6;border:2px solid #3f8;border-radius:10px;padding:8px;min-width:170px;font-size:13px}
+#pc{position:fixed;inset:4% 3%;z-index:3;background:linear-gradient(135deg,#1464b4,#53b7e8);border:6px solid #111;border-radius:12px;display:flex;flex-direction:column}
+#desk{flex:1;overflow:auto;padding:10px}.icon{display:inline-block;width:92px;text-align:center;margin:6px;cursor:pointer;font-size:12px}.icon b{display:block;font-size:40px}
+.win{background:#f3f6fa;color:#123;border-radius:8px;overflow:hidden}.win header{background:#1f3b63;color:#fff;padding:4px 10px;display:flex;justify-content:space-between;align-items:center}.win div{padding:8px;border-bottom:1px solid #dde}
+#task{background:#0b1d2ee6;padding:4px;display:flex;justify-content:space-between;align-items:center}
+#pad{position:fixed;bottom:16px;left:12px;direction:ltr;z-index:2;text-align:center;touch-action:none;user-select:none}#pad button{width:54px;height:54px;border-radius:50%;opacity:.85}
